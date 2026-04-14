@@ -22,7 +22,7 @@ public class OciCloudImage implements CloudImage {
     @NotNull
     @Override
     public String getId() {
-        return config.getOcid();
+        return config.getDisplayName();
     }
 
     @NotNull
@@ -40,7 +40,7 @@ public class OciCloudImage implements CloudImage {
     @Nullable
     @Override
     public CloudInstance findInstanceById(@NotNull String instanceId) {
-        return config.getOcid().equals(instanceId) ? instance : null;
+        return instance.getInstanceId().equals(instanceId) ? instance : null;
     }
 
     @Nullable

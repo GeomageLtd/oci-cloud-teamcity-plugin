@@ -17,8 +17,11 @@ public class OciCloudClientFactory implements CloudClientFactory {
 
     public OciCloudClientFactory(@NotNull CloudRegistrar registrar,
                                   @NotNull PluginDescriptor pluginDescriptor) {
+        System.out.println("OCI-CLOUD-PLUGIN: OciCloudClientFactory constructor called");
         this.editProfileUrl = pluginDescriptor.getPluginResourcesPath("oci-cloud/profile-settings.jsp");
+        System.out.println("OCI-CLOUD-PLUGIN: editProfileUrl = " + editProfileUrl);
         registrar.registerCloudFactory(this);
+        System.out.println("OCI-CLOUD-PLUGIN: Factory registered with cloud code: " + getCloudCode());
     }
 
     @NotNull
@@ -57,7 +60,13 @@ public class OciCloudClientFactory implements CloudClientFactory {
 
     @Override
     public boolean canBeAgentOfType(@NotNull AgentDescription agent) {
-        return agent.getConfigurationParameters().containsKey(OciConstants.AGENT_PROP_INSTANCE_ID);
+        // Match agents that have our custom property OR known agent names
+        if (agent.getConfigurationParameters().containsKey(OciConstants.AGENT_PROP_INSTANCE_ID)) {
+            return true;
+        }
+        // TODO: agent names should be moved to cloud profile configuration parameters
+        String agentName = agent.getAvailableParameters().get("teamcity.agent.name");
+        return "centos-7-build".equals(agentName) || "windows-build".equals(agentName);
     }
 
     @NotNull

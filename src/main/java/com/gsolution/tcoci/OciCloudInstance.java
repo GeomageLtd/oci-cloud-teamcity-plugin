@@ -27,7 +27,7 @@ public class OciCloudInstance implements CloudInstance {
     @NotNull
     @Override
     public String getInstanceId() {
-        return config.getOcid();
+        return config.getDisplayName();
     }
 
     @NotNull
@@ -76,10 +76,18 @@ public class OciCloudInstance implements CloudInstance {
     public boolean containsAgent(@NotNull AgentDescription agent) {
         Map<String, String> params = agent.getConfigurationParameters();
         String instanceId = params.get(OciConstants.AGENT_PROP_INSTANCE_ID);
-        if (config.getOcid().equals(instanceId)) {
+        if (instanceId != null) {
+            // Match by display name or OCID
+            if (config.getDisplayName().equals(instanceId) || config.getOcid().equals(instanceId)) {
+                return true;
+            }
+        }
+        // Fallback: match by agent name
+        String agentName = agent.getAvailableParameters().get("teamcity.agent.name");
+        if (config.getDisplayName().equals(agentName)) {
             return true;
         }
-        // Fallback: match by IP from agent configuration parameters
+        // Fallback: match by IP
         String agentIp = params.get("teamcity.agent.hostAddress");
         return agentIp != null && agentIp.equals(config.getIpAddress());
     }

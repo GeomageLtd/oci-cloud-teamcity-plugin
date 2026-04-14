@@ -17,6 +17,7 @@ repositories {
 dependencies {
     provided name: 'cloud-server'
     provided name: 'cloud-shared'
+    provided name: 'cloud-interface'
     provided name: 'server-api'
     implementation 'com.jcraft:jsch:0.1.55'
 }
