@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<teamcity-plugin xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:noNamespaceSchemaLocation="urn:schemas-jetbrains-com:teamcity-plugin-v2-xml">
+    <info>
+        <name>oci-cloud</name>
+        <display-name>OCI Cloud Profile</display-name>
+        <version>1.0.0</version>
+        <description>TeamCity Cloud Profile plugin for Oracle Cloud Infrastructure VMs</description>
+        <vendor>
+            <name>GSolution</name>
+            <url>https://gsolution.com</url>
+        </vendor>
+    </info>
+    <requirements min-build="75007" />
+    <deployment use-separate-classloader="true" />
+</teamcity-plugin>

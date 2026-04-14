@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'io.github.rodm.teamcity-server' version '1.5'
+}
+
+group = 'com.gsolution'
+version = '1.0.0'
+
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+repositories {
+    mavenCentral()
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    provided name: 'cloud-server'
+    provided name: 'cloud-shared'
+    provided name: 'server-api'
+    implementation 'com.jcraft:jsch:0.1.55'
+}
+
+teamcity {
+    version = '2021.1'
+
+    server {
+        descriptor = file('teamcity-plugin.xml')
+        tokens = [:]
+    }
+}
