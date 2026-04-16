@@ -28,6 +28,12 @@ public class OciCli {
     }
 
     public void startInstance(String ocid) throws Exception {
+        // Check current state first — starting an already-running instance would fail
+        String state = getLifecycleState(ocid);
+        if ("RUNNING".equals(state)) {
+            LOG.info("OCI instance " + ocid + " is already RUNNING, skipping start");
+            return;
+        }
         List<String> cmd = baseCommand("compute", "instance", "action");
         cmd.add("--action"); cmd.add("START");
         cmd.add("--instance-id"); cmd.add(ocid);

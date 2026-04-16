@@ -46,7 +46,12 @@ public class SshAgentStarter {
         LOG.info("SSH to " + host + " exit=" + exitCode + " output: " + output);
 
         if (exitCode != 0 && finished) {
-            throw new RuntimeException("SSH command failed with exit code " + exitCode + ": " + output);
+            // Agent may already be running (exit code 1 from agent.sh start) — treat as success
+            if (output.toString().contains("already running")) {
+                LOG.info("Agent already running on " + host + ", treating as success");
+            } else {
+                throw new RuntimeException("SSH command failed with exit code " + exitCode + ": " + output);
+            }
         }
     }
 }

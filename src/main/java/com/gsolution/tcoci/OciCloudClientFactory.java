@@ -60,13 +60,9 @@ public class OciCloudClientFactory implements CloudClientFactory {
 
     @Override
     public boolean canBeAgentOfType(@NotNull AgentDescription agent) {
-        // Match agents that have our custom property OR known agent names
-        if (agent.getConfigurationParameters().containsKey(OciConstants.AGENT_PROP_INSTANCE_ID)) {
-            return true;
-        }
-        // TODO: agent names should be moved to cloud profile configuration parameters
-        String agentName = agent.getAvailableParameters().get("teamcity.agent.name");
-        return "centos-7-build".equals(agentName) || "windows-build".equals(agentName);
+        // Allow any agent — the actual matching is done by OciCloudInstance.containsAgent()
+        // which checks agent name, IP address, and instance ID against the configured VMs.
+        return true;
     }
 
     @NotNull
