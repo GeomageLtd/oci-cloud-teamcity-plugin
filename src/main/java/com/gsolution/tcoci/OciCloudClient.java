@@ -35,7 +35,19 @@ public class OciCloudClient implements CloudClientEx {
         List<OciInstanceConfig> configs = OciInstanceConfig.fromParameters(params);
         this.images = new ArrayList<>();
         for (OciInstanceConfig cfg : configs) {
-            images.add(new OciCloudImage(cfg));
+            OciCloudImage img = new OciCloudImage(cfg);
+            // Sync initial status with actual OCI VM state
+            try {
+                String state = cli.getLifecycleState(cfg.getOcid());
+                if ("RUNNING".equals(state)) {
+                    img.getInstance().setStatus(InstanceStatus.RUNNING);
+                    img.getInstance().setStartedTime(new Date());
+                    LOG.info("OCI instance " + cfg.getDisplayName() + " is already RUNNING");
+                }
+            } catch (Exception e) {
+                LOG.warn("Failed to check OCI state for " + cfg.getDisplayName() + ": " + e.getMessage());
+            }
+            images.add(img);
         }
         LOG.info("OCI Cloud Client created with " + images.size() + " VM image(s)");
     }
